@@ -1,0 +1,10 @@
+{
+  "name": "hard-refresh",
+  "version": "1.4.3",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only manifest for the test gates in tools/. The extension itself ships as plain files and needs no build step.",
+  "devDependencies": {
+    "ws": "8.22.1"
+  }
+}

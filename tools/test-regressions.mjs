@@ -7,8 +7,19 @@
  *
  * Every check below fails on the pre-1.4.1 code and passes on the fixed code.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
+import { join } from "node:path";
+
+/* This gate itself needs no third-party module, but the suite declares one dev
+ * dependency (ws) for the load test; whichever gate runs first on a fresh clone
+ * installs it, so the repo never depends on a node_modules outside itself. */
+const ROOT = fileURLToPath(new URL("..", import.meta.url));
+if (!existsSync(join(ROOT, "node_modules", "ws"))) {
+  console.log("installing the dev dependency (ws) ...");
+  execFileSync("npm", ["install", "--no-save", "--no-audit", "--no-fund"], { cwd: ROOT, stdio: "inherit" });
+}
 
 let failed = 0;
 const check = (name, ok, detail) => {

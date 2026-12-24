@@ -39,7 +39,8 @@ hard-refresh/
 ├── icon16.png · icon48.png · icon128.png
 ├── lib/
 │   └── browser-api.js  cross-browser API shim
-└── tools/              test-regressions.mjs · load-test.mjs · make-icons.sh
+├── tools/              test-regressions.mjs · load-test.mjs · make-icons.sh
+└── package.json        dev-only (ws) — the tests install it on demand
 ```
 
 ## Install
@@ -51,6 +52,25 @@ No build step — it's plain files:
 3. **Load unpacked** → select this folder
 
 Works in Chrome, Edge, Brave and Vivaldi. After editing code, press the ↻ reload icon on the extensions page.
+
+## Tests
+
+Two gates, both runnable from a fresh clone — no shared folder, no manual setup. If
+`node_modules/` is missing, either gate installs the suite's one dev dependency (`ws`)
+with `npm install` on its first run; `node_modules/` is never committed.
+
+```sh
+git clone <this repo> && cd hard-refresh
+node tools/load-test.mjs vivaldi   # headless-browser load test; the argument is the browser binary (default: vivaldi)
+node tools/test-regressions.mjs    # service-worker regression tests, no browser needed
+```
+
+- `load-test.mjs` spawns a real headless Chromium-family browser and loads the unpacked
+  extension into it. The binary must accept `--load-extension` — `vivaldi` or `chromium`,
+  not branded `google-chrome`. It keeps its browser profile under `/tmp` on purpose:
+  a long `TMPDIR` overruns Chromium's socket path limit.
+- `test-regressions.mjs` imports `background.js` with a stubbed `chrome` — no browser at all.
+- Both need Node 18+ (they use `fetch` and top-level `await`).
 
 ## Notes
 

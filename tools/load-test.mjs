@@ -12,14 +12,21 @@
  * proved by watching a page's performance.timeOrigin change, and the exact call
  * (tabs.reload with bypassCache) is pinned by tools/test-regressions.mjs.
  */
-import { spawn } from "node:child_process";
+import { spawn, execFileSync } from "node:child_process";
 import { createServer } from "node:http";
-import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { mkdtempSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { WebSocket } from "ws";
 
 const BIN = process.argv[2] || "vivaldi";
 const EXT = resolve(new URL("..", import.meta.url).pathname);
+
+/* `ws` is a dev-only dependency and a fresh clone has no node_modules: install it on
+ * demand, then import it. Nothing in this gate reads anything outside the repo. */
+if (!existsSync(join(EXT, "node_modules", "ws"))) {
+  console.log("installing the dev dependency (ws) ...");
+  execFileSync("npm", ["install", "--no-save", "--no-audit", "--no-fund"], { cwd: EXT, stdio: "inherit" });
+}
+const { WebSocket } = await import("ws");
 const PORT = 9481;
 // A SHORT profile path: TMPDIR below is /tmp for the singleton socket, but a long
 // --user-data-dir pushes other Chromium paths toward the 108-char UNIX limit too.
