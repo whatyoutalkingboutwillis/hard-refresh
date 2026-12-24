@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hard Refresh — Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Hard Refresh <span class="muted small" id="version"></span></h1>
+    <p class="muted">Click the toolbar icon and the current tab reloads without the cache — that is the whole extension.
+      Right-click → “Hard refresh” works on any page. Keyboard shortcut: <b id="shortcut"></b>.</p>
+    <p class="muted">The two things below are the only decisions this extension has, and both are optional.</p>
+
+    <section class="card">
+      <h2>Caching</h2>
+      <label class="row">
+        <input type="checkbox" id="cookies">
+        <span>
+          <b>Also clear cache and cookies when refreshing</b>
+          <span class="muted small">Applies to the site being refreshed — it signs you out of that site, not the rest.</span>
+        </span>
+      </label>
+      <p class="small" id="permission-note"></p>
+      <button class="btn" id="grant" hidden>Allow clearing</button>
+      <button class="btn quiet" id="revoke" hidden>Withdraw that permission</button>
+    </section>
+
+    <section class="card danger">
+      <h2>Delete all cookies and site data</h2>
+      <p class="muted small">Every site in this browser: cookies, caches, local storage, service workers. You will be signed out of everything. This cannot be undone.</p>
+      <div id="ask"><button class="btn danger-btn" id="wipe">Delete everything…</button></div>
+      <div id="confirm" class="confirm" hidden>
+        <span><b>Are you sure?</b> <span class="muted small">There is no undo.</span></span>
+        <span class="actions">
+          <button class="btn quiet" id="no">Cancel</button>
+          <button class="btn danger-btn" id="yes">Yes, delete everything</button>
+        </span>
+      </div>
+    </section>
+
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <footer class="muted small">Nothing leaves this machine. No account, no analytics, no remote code.</footer>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
