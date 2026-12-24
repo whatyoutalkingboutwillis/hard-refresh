@@ -37,8 +37,9 @@ hard-refresh/
 ├── background.js       service worker — the reload action
 ├── options.html/.css/.js  the settings page
 ├── icon16.png · icon48.png · icon128.png
-└── lib/
-    └── browser-api.js  cross-browser API shim
+├── lib/
+│   └── browser-api.js  cross-browser API shim
+└── tools/              test-regressions.mjs · load-test.mjs · make-icons.sh
 ```
 
 ## Install
